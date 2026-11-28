@@ -408,12 +408,14 @@
   }
 
   function replaceMic() {
-    // The microphone is not speech recognition. Keep it hidden so the demo does not pretend otherwise.
-    const mic = document.getElementById("micBtn");
-    if (!mic) return;
-    mic.hidden = true;
-    mic.classList.add("hidden");
-    mic.setAttribute("aria-hidden", "true");
+    const unsupportedControls = ["attachBtn", "attachPopover", "attachmentChipsRow", "micBtn", "voiceWaveform"];
+    unsupportedControls.forEach((id) => {
+      const control = document.getElementById(id);
+      if (!control) return;
+      control.hidden = true;
+      control.classList.add("hidden");
+      control.setAttribute("aria-hidden", "true");
+    });
   }
 
   window.TrendPilotLive = { launch };
